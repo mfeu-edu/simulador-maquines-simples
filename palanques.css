@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f4efe4;color:#2b2a28}
+body{display:flex;flex-direction:column;min-height:100vh}
+#top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;background:#fffaf0;border-bottom:3px solid #c8a46a}
+#nav{display:flex;gap:6px;flex-wrap:wrap}
+#nav a{padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;color:#6b4a1f;background:#efe2c8;border:2px solid #d9c095}
+#nav a.on{background:#8f5b22;color:#fff;border-color:#8a5a25}
+#who{margin-left:auto;font-size:14px;color:#6b5a40}
+main{flex:1;display:grid;grid-template-columns:1fr 290px;gap:14px;padding:14px;max-width:1300px;width:100%;margin:0 auto}
+#stage{background:#fffdf8;border:2px solid #e2d3b5;border-radius:16px;padding:18px;min-width:0}
+#cheat{background:#fffdf8;border:2px solid #e2d3b5;border-radius:16px;padding:14px;align-self:start;position:sticky;top:10px}
+#cheat h2{margin:0 0 8px;font-size:18px;color:#6b4a1f}
+#cheat h3{margin:14px 0 6px;font-size:15px;color:#6b4a1f}
+.def{margin:6px 0;font-size:14px;line-height:1.35}
+.tk{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;text-align:center;color:#fff;font-weight:800;font-size:14px}
+.tk.P{background:#d63031}.tk.C{background:#0984e3}.tk.A{background:#00a36c}
+.rule{display:grid;grid-template-columns:36px 70px 1fr;align-items:center;gap:6px;padding:7px 8px;margin:5px 0;border-radius:10px;background:#f3ead7;font-size:14px}
+.rule .lbl{font-weight:800}
+.rule .ex{color:#6b5a40;letter-spacing:1px}
+.rule.hide .mid,.rule.hide .ex{visibility:hidden}
+.rule.hide .lbl{color:#5c4d35}
+.rule.flash{animation:fl 1.2s}
+@keyframes fl{0%{background:#ffe08a}100%{background:#f3ead7}}
+.trick{background:#fff3c4;border-radius:10px;padding:8px;font-size:14px}
+#progress{margin-top:12px;font-size:13px;color:#6b5a40}
+h1{margin:0 0 6px;font-size:26px;color:#5a3b14}
+h2.t{margin:0 0 4px;font-size:22px;color:#5a3b14}
+.lead{font-size:16px;line-height:1.5;margin:6px 0 12px}
+.card{background:#f8f1e2;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.45}
+.card.theory{border-left:6px solid #8f5b22}
+.card.ok{background:#e3f5ea;border-left:6px solid #1f9d62}
+.card.bad{background:#fde8e4;border-left:6px solid #d63031}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #8a5a25;background:#8f5b22;color:#fff;font-weight:700;padding:10px 16px;min-height:42px}
+button:hover{background:#7a4c1b}
+button.sec{background:#fff;color:#6b4a1f}
+button.g{min-width:110px;font-size:16px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type=text],input[type=date],input[type=number]{font:inherit;padding:10px;border-radius:10px;border:2px solid #d9c095;min-width:240px;background:#fff}
+svg.obj{width:100%;max-width:640px;display:block;margin:0 auto;touch-action:none;user-select:none;background:#fbf6ea;border-radius:14px}
+.tok{cursor:grab}
+.tok:active{cursor:grabbing}
+.objname{font-size:20px;font-weight:800;color:#5a3b14}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.steps span{font-size:12px;padding:3px 8px;border-radius:20px;background:#efe2c8;color:#6b4a1f}
+.steps span.on{background:#8f5b22;color:#fff}
+.steps span.done{background:#cfe9d8;color:#1f6b45}
+.law{font-size:20px;font-weight:800;text-align:center;margin:8px 0;color:#5a3b14}
+.calc{font-family:ui-monospace,Consolas,monospace;font-size:16px;text-align:center;background:#fff;border-radius:10px;padding:8px;border:1px dashed #d9c095}
+.summary{max-width:520px;margin:10px auto;background:#fff;border:3px solid #8f5b22;border-radius:16px;padding:18px}
+.summary .name{font-size:24px;font-weight:800;color:#5a3b14}
+.summary .code{font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:3px;color:#8f5b22;text-align:center;margin:10px 0}
+.summary table{width:100%;border-collapse:collapse;font-size:15px}
+.summary td{padding:5px 2px;border-bottom:1px solid #eee3cc}
+.summary td:last-child{text-align:right;font-weight:700}
+#foot{text-align:center;font-size:12px;color:#7a6a50;padding:6px;border-top:1px solid #e2d3b5;background:#fffaf0}
+#foot a{color:#8a5a25}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:8px}#cheat{position:static;order:1}#stage{padding:12px}h1{font-size:22px}}

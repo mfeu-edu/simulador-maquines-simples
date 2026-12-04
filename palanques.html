@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de màquines simples · Palanques</title>
+<link rel="stylesheet" href="palanques.css">
+</head>
+<body>
+<header id="top">
+  <nav id="nav">
+    <a href="index.html" title="Inici" aria-label="Inici">🏠</a>
+    <a href="palanques.html" class="on">1 · Palanques</a>
+    <a href="maquina.html">2 · Màquina Rube Goldberg ★</a>
+    <a href="palanques.html?llei">3 · Llei de la palanca</a>
+  </nav>
+  <div style="font-weight:800;color:#5a3b14">⚙️ Taller de màquines simples</div>
+  <div id="who"></div>
+</header>
+
+<main id="app">
+  <section id="stage"></section>
+  <aside id="cheat">
+    <h2>📌 Guia ràpida</h2>
+    <p class="def"><b class="tk P">P</b> <b>Punt de suport</b>: on gira o es recolza la palanca.</p>
+    <p class="def"><b class="tk C">C</b> <b>Força de càrrega (Fc)</b>: el que volem moure, aixecar, tallar o aguantar.</p>
+    <p class="def"><b class="tk A">A</b> <b>Força aplicada (Fa)</b>: la força que fem nosaltres.</p>
+    <h3>Què hi ha al mig?</h3>
+    <div class="rule" data-g="1"><span class="mid"><b class="tk P">P</b></span><span class="lbl">1r grau</span><span class="ex">C · <b>P</b> · A</span></div>
+    <div class="rule" data-g="2"><span class="mid"><b class="tk C">C</b></span><span class="lbl">2n grau</span><span class="ex">P · <b>C</b> · A</span></div>
+    <div class="rule" data-g="3"><span class="mid"><b class="tk A">A</b></span><span class="lbl">3r grau</span><span class="ex">P · <b>A</b> · C</span></div>
+    <p class="trick" id="trick" hidden>Truc: <b>P, C, A → 1, 2, 3</b>. Mira quina lletra queda al mig!</p>
+    <div id="progress"></div>
+  </aside>
+</main>
+
+<footer id="foot"><b>Taller de màquines simples</b> · © Mercè Feu · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener license">AGPL v3</a> · <a href="https://jjdeharo.github.io/miae/ca/?nivel=4" target="_blank" rel="noopener">Nivell 4 del MIAE</a> · Versió 2.1 · Res del que escrius surt d'aquest ordinador.</footer>
+<script type="module" src="js/palanques.js"></script>
+</body>
+</html>

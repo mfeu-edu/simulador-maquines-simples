@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de màquines simples</title>
+<script>
+  // Els enllaços de màquines guardats abans (…/#m=…) s'obren directament al simulador
+  if (location.hash.startsWith('#m=')) location.replace('maquina.html' + location.search + location.hash);
+</script>
+<link rel="stylesheet" href="palanques.css">
+<style>
+  .home{flex:1;max-width:980px;margin:0 auto;padding:20px 14px}
+  .home h1{font-size:34px;text-align:center;margin:10px 0 4px}
+  .home .sub{text-align:center;font-size:17px;color:#6b5a40;margin:0 0 24px}
+  .cards{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px}.home h1{margin-bottom:22px!important}
+  .big{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:#fffdf8;border:3px solid #e2d3b5;border-radius:20px;padding:22px;transition:transform .1s,border-color .1s}
+  .big:hover{transform:translateY(-3px);border-color:#8f5b22}
+  .big .num{width:56px;height:56px;border-radius:50%;background:#8f5b22;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .big.main{border-color:#d9a04a;background:#fff8ea}
+  .big h2{margin:0;font-size:26px;color:#5a3b14}
+  .big .when{font-weight:700;color:#8a5a25}
+  .big p{margin:0;font-size:16px;line-height:1.45}
+  .big .go{margin-top:auto;align-self:flex-start;background:#8f5b22;color:#fff;font-weight:800;padding:12px 18px;border-radius:12px}
+  .tag{display:inline-block;background:#ffd25e;color:#5a3b14;font-weight:800;font-size:13px;padding:3px 10px;border-radius:20px}
+  .note{text-align:center;color:#7a6a50;font-size:14px;margin-top:22px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}.home h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="home">
+  <h1>⚙️ Taller de màquines simples</h1>
+  <div class="cards">
+    <a class="big" href="palanques.html">
+      <div class="num">1</div>
+      <h2>Palanques</h2>
+      <div class="when">Comença per aquí (primera sessió)</div>
+      <p>Descobreix on són el punt de suport (P), la càrrega (C) i la força aplicada (A), i aprèn a distingir els tres graus de palanca.</p>
+      <span class="go">Entra a Palanques →</span>
+    </a>
+    <a class="big main" href="maquina.html">
+      <div class="num">2</div>
+      <h2>Màquina de Rube Goldberg</h2>
+      <div><span class="tag">★ Activitat principal</span></div>
+      <p>Construeix en equip una màquina que encadena màquines simples per fer una tasca útil. Hi trobaràs com a peces les palanques que has treballat a la pantalla 1.</p>
+      <span class="go">Entra a la màquina →</span>
+    </a>
+    <a class="big" href="palanques.html?llei">
+      <div class="num">3</div>
+      <h2>Llei de la palanca</h2>
+      <div class="when">Quan ja tinguis la màquina feta</div>
+      <p>Descobreix la llei de la palanca (Fa · Da = Fc · Dc) i calcula la força d'una de les palanques de la teva màquina.</p>
+      <span class="go">Entra a la llei →</span>
+    </a>
+  </div>
+  <p class="note">Si tens l'enllaç d'una màquina que vas guardar, obre'l directament o, dins de la màquina, prem «📂 Carrega una màquina».</p>
+</div>
+<footer id="foot"><b>Taller de màquines simples</b> · © Mercè Feu · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener license">AGPL v3</a> · <a href="https://jjdeharo.github.io/miae/ca/?nivel=4" target="_blank" rel="noopener">Nivell 4 del MIAE</a> · Versió 2.1 · Res del que escrius surt d'aquest ordinador.</footer>
+</body>
+</html>
