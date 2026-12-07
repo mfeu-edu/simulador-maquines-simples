@@ -536,7 +536,7 @@ function frame(now) {
     let best = null, firstBall = null;
     for (const b of ctx.world.bodies) {
       const u = b.userData; if (!u || (b.mass === 0 && b.type !== CANNON.Body.KINEMATIC)) continue;
-      const isBall = u.ball && u.kind2 !== 'dom' && !u.mech && !u.kernel && !u.fish; // el fruit del cascanous i el peix de la canya són la sortida d'una màquina
+      const isBall = u.ball && u.kind2 !== 'dom' && !u.mech && !u.kernel && !u.fish; // el fruit del trencanous i el peix de la canya són la sortida d'una màquina
       if (ctx.simT < 1.2) continue; // ignora el moviment inicial de les peces quan s'assenten
       const sp = b.velocity.length() + Math.abs(b.angularVelocity.z) * (isBall ? 0.1 : 1.5);
       if (b._t == null && sp > (isBall ? 1.0 : 1.5)) b._t = ctx.simT;

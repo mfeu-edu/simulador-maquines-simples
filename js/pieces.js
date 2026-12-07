@@ -230,7 +230,7 @@ function fishing(ctx, p) {
   });
 }
 
-// Cascanous: palanca de 2n grau. P a l'articulació (esquerra), C la nou al mig, A l'extrem dels mànecs.
+// Trencanous: palanca de 2n grau. P a l'articulació (esquerra), C la nou al mig, A l'extrem dels mànecs.
 // Quan una bola cau sobre els mànecs, la nou es trenca i el fruit cau pel forat del braç de sota.
 function nutcracker(ctx, p) {
   const mm = p.m ? -1 : 1, L = 5, nx = 1.6, a0 = 20, a1 = 7;

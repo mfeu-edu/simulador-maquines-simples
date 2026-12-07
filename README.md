@@ -15,7 +15,7 @@ El taller està pensat per créixer: en el futur s'hi poden afegir pantalles de 
 - **Recuperar la versió nova:** si s'obre un enllaç més antic que la màquina desada en aquest ordinador, el simulador pregunta quina es vol obrir.
 - **Copiar l'enllaç:** el botó «Copia l'enllaç» tanca la finestra i mostra «Enllaç copiat. Enganxa'l a la teva presentació.»
 - **Diverses peces alhora:** botó «☑ Diverses», Ctrl + clic, Ctrl + arrossegar pel fons (requadre) o Ctrl+A. Les peces seleccionades es mouen, es dupliquen o s'eliminen juntes.
-- **Correccions:** la canya de pescar i el carretó ja no poden girar sense parar quan una peça els empeny fort (topall superior i límit de velocitat a totes les palanques). La càmera cinema segueix el fruit del cascanous i el peix de la canya fins a l'objectiu.
+- **Correccions:** la canya de pescar i el carretó ja no poden girar sense parar quan una peça els empeny fort (topall superior i límit de velocitat a totes les palanques). La càmera cinema segueix el fruit del trencanous i el peix de la canya fins a l'objectiu.
 
 ## Les pantalles
 
@@ -66,7 +66,7 @@ No funciona obrint `index.html` directament del disc (els navegadors bloquegen e
 | `palanques.html`, `palanques.css`, `js/palanques.js` | Pantalla 1 (Palanques) i pantalla 3 (`?llei`, llei de la palanca). |
 | `maquina.html`, `style.css` | Pantalla 2: simulador de la màquina de Rube Goldberg. |
 | `js/main.js` | Escena 3D, interacció (posar, moure, girar peces), desfer/refer, càmera, anàlisi, desament automàtic. |
-| `js/pieces.js` | Construcció física i visual de les peces (rampes, palanques, carretó, cascanous, canya...). |
+| `js/pieces.js` | Construcció física i visual de les peces (rampes, palanques, carretó, trencanous, canya...). |
 | `js/mech.js` | Politja, polispast, cargol i objectiu final. |
 | `js/goals.js` | Els 16 objectius en 3D i les seves animacions. |
 | `js/data.js` | Catàleg de peces (textos i ajuda), objectius i reptes inicials. |

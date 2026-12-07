@@ -62,7 +62,7 @@ const OBJ = {
       ${hand(325, 166, 180)}${arrow(325, 196, 32)}`,
     h: { P: [48, 131], C: [195, 131], A: [325, 131] },
     why: 'Les frontisses són el punt de suport (P). La porta que movem és la càrrega (C), al mig, i empenyem prop del pom (A).' },
-  cascanous: { n: 'Cascanous', g: 2, sim: true,
+  cascanous: { n: 'Trencanous', g: 2, sim: true,
     d: 'Trenca la closca d\'una nou quan premem els mànecs.',
     svg: `<circle cx="56" cy="131" r="10" fill="${MD}"/>
       <line x1="56" y1="126" x2="365" y2="86" stroke="${M}" stroke-width="12" stroke-linecap="round"/><line x1="56" y1="136" x2="365" y2="176" stroke="${M}" stroke-width="12" stroke-linecap="round"/>
@@ -539,7 +539,7 @@ const OWN = {
   tisores: { n: 'Tisores', g: 1, A: 0, P: 1.9, C: 4.6 },
   carreto: { n: 'Carretó', g: 2, P: 0, C: 3.2, A: 6 },
   porta: { n: 'Porta batent', g: 2, P: 0, C: 1.7, A: 3.3 },
-  cascanous: { n: 'Cascanous', g: 2, P: 0, C: 1.6, A: 4.4 },
+  cascanous: { n: 'Trencanous', g: 2, P: 0, C: 1.6, A: 4.4 },
   martell: { n: 'Martell', g: 3, P: 0, A: 2.5, C: 4.9 },
   canya: { n: 'Canya de pescar', g: 3, P: 0, A: 2.5, C: 6 }
 };
