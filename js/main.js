@@ -8,8 +8,9 @@ import { encodeState, decodeState } from './link.js';
 
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
-const W = 28, HH = 28, SNAP = 0.5, MAXP = 30, MID = W / 2;
-const XMIN = -10, XMAX = 38; // zona on es poden col·locar peces (la zona de la quadrícula inicial va de 0 a 28)
+const W = 28, HH = 36, SNAP = 0.5, MAXP = 30, MID = W / 2;
+const XMIN = -22, XMAX = 50; // zona on es poden col·locar peces: 72 d'ample i 36 d'alt (la vista inicial en mostra la part central)
+const VIEWW = 40; // amplada que es veu en centrar la vista
 const DEFROT = { rampa: -20, rampaL: -20 };
 const DEFM = { carreto: 1, cascanous: 1 }; // neixen voltejats: s'aixeca l'extrem esquerre i bolquen cap a la dreta
 // Peces que «s'enganxen» a la superfície de sota quan es col·loquen o s'arrosseguen (mig alt de la peça)
@@ -74,6 +75,13 @@ const mid = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 44), new THREE.MeshBasi
 mid.position.set(MID, 17, -2.5); scene.add(mid);
 const shade = new THREE.Mesh(new THREE.PlaneGeometry(SHW, 60), new THREE.MeshBasicMaterial({ color: 0x6b4a1f, transparent: true, opacity: 0.16 }));
 shade.position.z = 2.2; shade.visible = false; scene.add(shade);
+// marc discontinu que mostra fins on es poden posar peces
+{
+  const pts = [XMIN - 0.6, 0, XMIN - 0.6, HH + 1.2, XMAX + 0.6, HH + 1.2, XMAX + 0.6, 0];
+  const g = new THREE.BufferGeometry().setFromPoints([0, 2, 4, 6].map(i => new THREE.Vector3(pts[i], pts[i + 1], -2.5)));
+  const fr = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0x8a5a25, dashSize: 1, gapSize: 0.6 }));
+  fr.computeLineDistances(); scene.add(fr);
+}
 const ghost = new THREE.Mesh(new THREE.RingGeometry(0.25, 0.4, 20), new THREE.MeshBasicMaterial({ color: 0xe17055, depthTest: false }));
 ghost.visible = false; ghost.renderOrder = 20; scene.add(ghost);
 const selBox = new THREE.Box3Helper(new THREE.Box3(), 0xe17055); selBox.visible = false; scene.add(selBox);
@@ -229,7 +237,7 @@ const ptrs = new Map(); let pinch = null, panning = null;
 function panBy(dx, dy) {
   const r = canvas.getBoundingClientRect();
   const k = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (cam.cur ?? cam.dist) / r.height;
-  cam.px = clamp(cam.px - dx * k, -40, 40); cam.py = clamp(cam.py + dy * k, -12, 26);
+  cam.px = clamp(cam.px - dx * k, XMIN - MID - 4, XMAX - MID + 4); cam.py = clamp(cam.py + dy * k, -12, HH - 4);
 }
 function centerView() { cam.px = 0; cam.py = 0; cam.dist = cam.fit; cam.az = -0.25; cam.el = 0.12; }
 
@@ -271,7 +279,7 @@ canvas.addEventListener('pointermove', e => {
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pinch && ptrs.size >= 2) {
     const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    cam.dist = clamp(pinch.dist * pinch.d / d, 8, 90); panBy(mx - pinch.mx, my - pinch.my); pinch.mx = mx; pinch.my = my; return;
+    cam.dist = clamp(pinch.dist * pinch.d / d, 8, 120); panBy(mx - pinch.mx, my - pinch.my); pinch.mx = mx; pinch.my = my; return;
   }
   if (panning) { panBy(e.clientX - panning.x, e.clientY - panning.y); panning.x = e.clientX; panning.y = e.clientY; return; }
   if (orbit) {
@@ -319,7 +327,7 @@ const endPtr = e => { if (rect) { rect = null; $('selRect').hidden = true; } ptr
 canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
 canvas.addEventListener('pointerleave', () => { ghost.visible = false; });
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.08 : 0.92), 8, 90); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.08 : 0.92), 8, 120); }, { passive: false });
 let dirty = false;
 
 // ---------- Historial (desfés / refés) i avisos ----------
@@ -510,7 +518,7 @@ function resize() {
   if (!r.width || !r.height) return;
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  cam.fit = Math.max(W / (2 * t * camera.aspect), 16 / (2 * t)) * 1.18;
+  cam.fit = Math.max(VIEWW / (2 * t * camera.aspect), 20 / (2 * t)) * 1.1;
   if (!cam.set) { cam.dist = cam.fit; cam.set = true; }
 }
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200));
