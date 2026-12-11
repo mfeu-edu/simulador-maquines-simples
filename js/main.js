@@ -135,6 +135,9 @@ function rebuild() {
   w.solver.iterations = 14; w.allowSleep = false;
   ctx.domMat = new CANNON.Material('domino');
   w.addContactMaterial(new CANNON.ContactMaterial(ctx.domMat, ctx.domMat, { friction: 0.02, restitution: 0 }));
+  // Dòmino contra bola: sense fregament, així el dòmino llisca sobre la bola i l'empeny en lloc de quedar-s'hi recolzat
+  ctx.ballMat = new CANNON.Material('bola');
+  w.addContactMaterial(new CANNON.ContactMaterial(ctx.domMat, ctx.ballMat, { friction: 0, restitution: 0.15 }));
   const fb = new CANNON.Body({ mass: 0 }); fb.addShape(new CANNON.Box(new CANNON.Vec3(50, 0.5, 2.5))); fb.position.set(MID, -0.5, 0); w.addBody(fb);
   ctx.task = TASKS[state.task];
   for (const p of state.pieces) buildPiece(ctx, p);

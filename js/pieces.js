@@ -60,6 +60,7 @@ export function marker(ctx, root, letter, x, y, color) {
 function ball(ctx, p, r, mass, color) {
   const body = newBody(mass, p.x, p.y, 0);
   body.addShape(new CANNON.Sphere(r));
+  if (ctx.ballMat) body.material = ctx.ballMat; // només canvia el contacte amb els dòminos
   const root = new THREE.Object3D();
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), ctx.mat(color));
   m.castShadow = true; root.add(m);
